@@ -54,9 +54,25 @@ export default function CurriculumPage() {
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
-    const isDark = localStorage.getItem('theme') === 'dark';
-    setIsDarkMode(isDark);
+    const currentMatchMedia =
+      window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+    const savedTheme = localStorage.getItem("theme");
+    const setDark =
+      (savedTheme === null && currentMatchMedia?.matches) ||
+      savedTheme === "dark"
+        ? true
+        : false;
+    setIsDarkMode(setDark);
+    currentMatchMedia.addEventListener("change", (e) => {
+      const favicon =
+        document.querySelector<HTMLLinkElement>("link[rel='icon']");
+      if (favicon) {
+        favicon.href = e.matches ? "/favicon-light.svg" : "/favicon-dark.svg";
+      }
+    });
   }, []);
+
+
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDarkMode);
@@ -116,7 +132,7 @@ export default function CurriculumPage() {
             <h2 className="text-2xl font-semibold mb-4">experiência profissional</h2>
             <div className="space-y-6">
               {resumeData.experience.map(exp => (
-                <Card key={exp.company} className="py-6">
+                 <Card key={exp.company} className="py-6">
                   <CardHeader>
                     <div className="flex justify-between items-start">
                       <div>
