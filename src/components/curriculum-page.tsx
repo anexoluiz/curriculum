@@ -17,7 +17,7 @@ const resumeData = {
   name: "luiz henrique",
   title: "desenvolvedor full stack",
   location: "recife, pe",
-  avatar: "https://avatars.githubusercontent.com/u/5248397?v=4&size=64",
+  avatar: "https://avatars.githubusercontent.com/u/5248397?v=4",
   initials: "sn",
   summary: "desenvolvedor apaixonado por criar soluções para problemas reais. tenho experiência em react, next.js e todo o ecossistema javascript. sempre aprendendo novas tecnologias e resolvendo os problemas de forma criativa.",
   contact: {
